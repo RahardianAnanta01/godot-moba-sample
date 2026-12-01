@@ -21,13 +21,24 @@ var move_target := Vector2.ZERO
 var has_move_target := false
 var attack_timer := 0.0
 var dead := false
+# Demo / autoplay mode (for recording a gameplay preview): when true, the
+# hero walks toward demo_target on its own and auto-attacks when close.
+var demo := false
+var demo_target := Vector2.ZERO
 
 func _ready() -> void:
 	add_to_group("player_team")
 
 func _physics_process(delta: float) -> void:
 	attack_timer = maxf(0.0, attack_timer - delta)
-	var dir := _input_direction()
+	var dir := Vector2.ZERO
+	if demo and not dead:
+		var to_demo := demo_target - global_position
+		if to_demo.length() > 170.0:
+			dir = to_demo.normalized()
+		# Close enough: stay still so auto-attack fires.
+	else:
+		dir = _input_direction()
 	var moving := false
 	if dir != Vector2.ZERO:
 		has_move_target = false

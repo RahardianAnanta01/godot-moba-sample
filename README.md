@@ -29,6 +29,22 @@ Headless smoke test (no window):
 godot --headless --path . --quit-after 180
 ```
 
+## Gameplay preview
+
+A 20-second recorded gameplay preview is included in the repo:
+
+- [`preview/gameplay-preview.mp4`](preview/gameplay-preview.mp4) — 1280x720,
+  30 fps. The hero walks up the lane toward the tower while minion waves
+  march and the tower fires.
+
+The preview was recorded with a virtual display (Xvfb) and ffmpeg. The game
+has a demo/autoplay mode for recording: the hero walks to the tower on its
+own and auto-attacks. Run it with:
+
+```sh
+godot --path . -- --demo
+```
+
 ## Controls
 
 | Input | Action |

@@ -40,6 +40,9 @@ func _ready() -> void:
 	var hero := HERO_SCENE.instantiate() as Hero
 	add_child(hero)
 	hero.global_position = HERO_SPAWN
+	if _is_demo_mode():
+		hero.demo = true
+		hero.demo_target = TOWER_POS
 	# First wave right away, then on a timer.
 	_spawn_wave()
 	wave_timer = WAVE_INTERVAL
@@ -85,3 +88,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		var k := event as InputEventKey
 		if k.pressed and k.keycode == KEY_R and game_over:
 			get_tree().reload_current_scene()
+
+func _is_demo_mode() -> bool:
+	var args := OS.get_cmdline_args()
+	args.append_array(OS.get_cmdline_user_args())
+	return "--demo" in args
