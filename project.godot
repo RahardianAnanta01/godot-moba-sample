@@ -7,7 +7,7 @@ config_version=5
 [application]
 
 config/name="Godot MOBA Sample"
-config/description="A minimal top-down MOBA sample: one hero, one enemy tower, minion waves, two bases."
+config/description="A 3D MOBA prototype: one detailed hero, one enemy tower, minion waves, two bases, angled top-down camera."
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
